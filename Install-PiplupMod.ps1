@@ -364,16 +364,6 @@ function Install-Payload {
 
     $modsDir = Join-Path $GameDir "mods"
     $destDir = Join-Path $modsDir "PiplupMod"
-    $baseLibMissing = -not (Test-Path -LiteralPath (Join-Path $modsDir "BaseLib\BaseLib.dll"))
-
-    if ($baseLibMissing) {
-        Write-Host ""
-        Write-Host "============================================================"
-        Write-Host "  [WARNING] BaseLib was NOT found in:"
-        Write-Host "    $(Join-Path $modsDir 'BaseLib')"
-        Write-Host "  PiplupMod requires BaseLib to load properly in Slay the Spire 2."
-        Write-Host "============================================================"
-    }
 
     Write-Host ""
     Write-Host "Installing PiplupMod to:"
@@ -397,12 +387,6 @@ function Install-Payload {
     Write-Host ""
     Write-Host "============================================================"
     Write-Host "  PiplupMod installed successfully!"
-    if ($baseLibMissing) {
-        Write-Host "  [WARNING] BaseLib is missing. Install BaseLib into mods\BaseLib"
-        Write-Host "  before launching Slay the Spire 2."
-    } else {
-        Write-Host "  BaseLib detected in mods\BaseLib."
-    }
     Write-Host "  Launch Slay the Spire 2 from Steam to play!"
     Write-Host "============================================================"
 }

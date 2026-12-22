@@ -453,19 +453,6 @@ fi
 MODS_DIR="$(resolve_mods_dir "$STS2_DIR")"
 DEST_DIR="$MODS_DIR/PiplupMod"
 
-BASELIB_MISSING=0
-if [[ ! -f "$MODS_DIR/BaseLib/BaseLib.dll" ]]; then
-  BASELIB_MISSING=1
-  echo
-  echo "============================================================"
-  echo "  [WARNING] BaseLib was NOT found in:"
-  echo "    $MODS_DIR/BaseLib"
-  echo "  PiplupMod requires BaseLib to load properly in Slay the Spire 2!"
-  echo "  Please install BaseLib into $MODS_DIR/BaseLib/"
-  echo "  before launching the game."
-  echo "============================================================"
-fi
-
 echo
 echo "Source: $SOURCE_LABEL"
 echo "Installing PiplupMod to:"
@@ -487,12 +474,5 @@ done
 echo
 echo "============================================================"
 echo "  PiplupMod installed successfully!"
-if [[ "$BASELIB_MISSING" -eq 1 ]]; then
-  echo "  [WARNING] BaseLib is missing! Install BaseLib into:"
-  echo "    $MODS_DIR/BaseLib/"
-  echo "  before launching Slay the Spire 2."
-else
-  echo "  BaseLib detected in $MODS_DIR/BaseLib."
-fi
 echo "  Launch Slay the Spire 2 from Steam to play!"
 echo "============================================================"
